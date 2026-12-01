@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0F1221">
+    <title>Ваш PRO-ключ готов — TV QUIZ</title>
+    <style>
+        :root {
+            --bg-main: #0F1221;
+            --bg-card: #181D33;
+            --bg-elevated: #111526;
+            --text-primary: #FFFFFF;
+            --text-secondary: #94A3B8;
+            --accent-gold: #F59E0B;
+            --accent-gold-light: #FDE68A;
+            --accent-green: #10B981;
+            --accent-red: #EF4444;
+            --radius-md: 14px;
+            --radius-lg: 22px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            padding: 24px 16px 40px;
+        }
+
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: linear-gradient(165deg, #1E2544 0%, #151A30 100%);
+            border: 2px solid rgba(16, 185, 129, 0.55);
+            border-radius: var(--radius-lg);
+            padding: 24px 20px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .badge-ok {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.18);
+            border: 1px solid var(--accent-green);
+            color: #6EE7B7;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .sub-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+        }
+
+        .key-box {
+            background: var(--bg-elevated);
+            border: 2px dashed rgba(245, 158, 11, 0.7);
+            border-radius: var(--radius-md);
+            padding: 18px 14px;
+            margin-bottom: 16px;
+        }
+
+        .key-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .key-value {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: var(--accent-gold-light);
+            word-break: break-all;
+            user-select: all;
+            -webkit-user-select: all;
+        }
+
+        .btn-copy {
+            width: 100%;
+            height: 54px;
+            border: none;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: transform 0.12s ease, opacity 0.2s ease;
+        }
+
+        .btn-copy:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .btn-copy:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-retry {
+            width: 100%;
+            height: 46px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.08);
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+            margin-top: 8px;
+        }
+
+        .status-alert {
+            margin-top: 10px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            display: none;
+        }
+
+        .status-alert.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.18);
+            border: 1px solid var(--accent-red);
+            color: #FECACA;
+        }
+
+        .status-alert.info {
+            display: block;
+            background: rgba(245, 158, 11, 0.16);
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold-light);
+        }
+
+        .instructions-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+        }
+
+        .instructions-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: #38BDF8;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 12px;
+        }
+
+        .step-item {
+            font-size: 13.5px;
+            color: #E2E8F0;
+            margin-bottom: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #94A3B8;
+            font-size: 13px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <span id="order-badge" class="badge-ok">✓ ОПЛАТА ПОДТВЕРЖДЕНА</span>
+            <h1>Ваш PRO-ключ для телевизора</h1>
+            <p class="sub-text">Сохраните или сфотографируйте этот 12-значный код — он подходит для 2 телевизоров:</p>
+
+            <div class="key-box">
+                <div class="key-label">Лицензионный ключ (12 цифр)</div>
+                <div id="license-key-display" class="key-value">Загрузка...</div>
+            </div>
+
+            <button id="btn-copy-key" class="btn-copy" type="button" disabled>
+                📋 Скопировать ключ
+            </button>
+
+            <button id="btn-retry-fetch" class="btn-retry" type="button">
+                🔄 Проверить статус заказа еще раз
+            </button>
+
+            <div id="status-alert" class="status-alert"></div>
+        </div>
+
+        <div class="instructions-card">
+            <div class="instructions-title">Как активировать ключ на Android TV</div>
+            <div class="step-item"><strong>Способ 1 (с пульта ТВ):</strong> откройте на телевизоре раздел <strong>«👑 PRO-версия»</strong>, наберите 12 цифр ключа на экранной клавиатуре справа и нажмите <strong>«✓ Активировать»</strong>.</div>
+            <div class="step-item"><strong>Способ 2 (со смартфона):</strong> подключитесь к веб-пульту игры по Wi-Fi, нажмите кнопку <strong>«🔑 PRO»</strong>, вставьте скопированный ключ и нажмите «Активировать на ТВ».</div>
+            <div class="step-item"><strong>Перенос на другой ТВ:</strong> один ключ работает одновременно на 2 телевизорах. При смене ТВ вы всегда можете нажать «Отвязать этот ТВ» в меню PRO.</div>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="index.html" class="back-link">← Вернуться на главную страницу витрины</a>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // ЗАМЕНИТЕ НА URL ВАШЕГО РАЗВЕРНУТОГО GOOGLE APPS SCRIPT (Web App)
+            const LICENSE_API_URL = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec';
+
+            const keyDisplay = document.getElementById('license-key-display');
+            const copyBtn = document.getElementById('btn-copy-key');
+            const retryBtn = document.getElementById('btn-retry-fetch');
+            const statusAlert = document.getElementById('status-alert');
+            const orderBadge = document.getElementById('order-badge');
+
+            let currentKey = '';
+            let pollAttempts = 0;
+            const MAX_POLL_ATTEMPTS = 6;
+
+            function setAlert(type, message) {
+                if (!message) {
+                    statusAlert.className = 'status-alert';
+                    statusAlert.textContent = '';
+                    return;
+                }
+                statusAlert.className = 'status-alert ' + type;
+                statusAlert.textContent = message;
+            }
+
+            function getQueryParams() {
+                const params = new URLSearchParams(window.location.search);
+                return {
+                    invId: params.get('InvId') || params.get('inv_id') || params.get('shp_inv') || '',
+                    outSum: params.get('OutSum') || params.get('out_sum') || '',
+                    signatureValue: params.get('SignatureValue') || params.get('crc') || ''
+                };
+            }
+
+            async function fetchIssuedKey() {
+                const { invId, outSum, signatureValue } = getQueryParams();
+
+                if (!invId || !outSum || !signatureValue) {
+                    keyDisplay.textContent = '---- - ---- - ----';
+                    orderBadge.textContent = 'ОЖИДАНИЕ ДАННЫХ ОПЛАТЫ';
+                    setAlert('error', 'Не переданы параметры заказа (InvId, OutSum, SignatureValue). Если вы только что оплатили заказ, проверьте ссылку или обратитесь в поддержку.');
+                    return;
+                }
+
+                retryBtn.style.display = 'none';
+                setAlert('info', 'Проверяем подтверждение оплаты от Робокассы...');
+
+                try {
+                    const url = LICENSE_API_URL
+                        + '?action=get_key'
+                        + '&InvId=' + encodeURIComponent(invId)
+                        + '&OutSum=' + encodeURIComponent(outSum)
+                        + '&SignatureValue=' + encodeURIComponent(signatureValue)
+                        + '&t=' + Date.now();
+
+                    const response = await fetch(url, {
+                        method: 'GET',
+                        headers: { 'Accept': 'application/json' }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('HTTP ' + response.status);
+                    }
+
+                    const data = await response.json();
+
+                    if (data && data.success && data.key) {
+                        currentKey = String(data.key).trim();
+                        keyDisplay.textContent = currentKey;
+                        copyBtn.disabled = false;
+                        orderBadge.textContent = '✓ ЗАКАЗ #' + invId + ' ОПЛАЧЕН';
+                        setAlert('', '');
+                        return;
+                    }
+
+                    if (data && data.status === 'PENDING' && pollAttempts < MAX_POLL_ATTEMPTS) {
+                        pollAttempts += 1;
+                        keyDisplay.textContent = 'Обработка...';
+                        setAlert('info', 'Платеж обрабатывается банком (попытка ' + pollAttempts + ' из ' + MAX_POLL_ATTEMPTS + ')...');
+                        setTimeout(fetchIssuedKey, 2500);
+                        return;
+                    }
+
+                    keyDisplay.textContent = 'Ожидание...';
+                    retryBtn.style.display = 'block';
+                    setAlert('error', (data && data.message) ? data.message : 'Платеж еще обрабатывается. Нажмите «Проверить статус заказа еще раз» через несколько секунд.');
+                } catch (err) {
+                    retryBtn.style.display = 'block';
+                    setAlert('error', 'Ошибка связи с сервером выдачи ключей: ' + (err && err.message ? err.message : 'Попробуйте обновить страницу.'));
+                }
+            }
+
+            copyBtn.addEventListener('click', function () {
+                if (!currentKey) return;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(currentKey).then(function () {
+                        copyBtn.textContent = '✓ Ключ скопирован!';
+                        setTimeout(function () {
+                            copyBtn.textContent = '📋 Скопировать ключ';
+                        }, 2200);
+                    }).catch(function () {
+                        fallbackCopyText(currentKey);
+                    });
+                } else {
+                    fallbackCopyText(currentKey);
+                }
+            });
+
+            function fallbackCopyText(text) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    copyBtn.textContent = '✓ Ключ скопирован!';
+                    setTimeout(function () {
+                        copyBtn.textContent = '📋 Скопировать ключ';
+                    }, 2200);
+                } catch (_) {
+                }
+                document.body.removeChild(ta);
+            }
+
+            retryBtn.addEventListener('click', function () {
+                pollAttempts = 0;
+                fetchIssuedKey();
+            });
+
+            fetchIssuedKey();
+        })();
+    </script>
+</body>
+</html>
