@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0F1221">
+    <title>TV QUIZ PRO — Лицензионный ключ отключения рекламы навсегда</title>
+    <style>
+        :root {
+            --bg-main: #0F1221;
+            --bg-card: #181D33;
+            --bg-elevated: #222946;
+            --text-primary: #FFFFFF;
+            --text-secondary: #94A3B8;
+            --accent-gold: #F59E0B;
+            --accent-gold-light: #FDE68A;
+            --accent-indigo: #6366F1;
+            --accent-green: #10B981;
+            --accent-red: #EF4444;
+            --radius-md: 14px;
+            --radius-lg: 22px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            padding: 20px 16px 40px;
+        }
+
+        .container {
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        .hero-header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .brand-pill {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.16);
+            border: 1px solid rgba(245, 158, 11, 0.5);
+            color: var(--accent-gold-light);
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 14px;
+            border-radius: 999px;
+            letter-spacing: 0.6px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .hero-sub {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .product-card {
+            background: linear-gradient(165deg, #1F2544 0%, #151A30 100%);
+            border: 2px solid rgba(99, 102, 241, 0.55);
+            border-radius: var(--radius-lg);
+            padding: 22px 20px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+            margin-bottom: 18px;
+        }
+
+        .price-banner {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            background: rgba(15, 18, 33, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            margin-bottom: 18px;
+        }
+
+        .price-value {
+            font-size: 30px;
+            font-weight: 900;
+            color: var(--accent-gold-light);
+        }
+
+        .price-tag {
+            font-size: 13px;
+            font-weight: 700;
+            color: #34D399;
+        }
+
+        .features-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 22px;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: #E2E8F0;
+        }
+
+        .check-icon {
+            color: var(--accent-green);
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .email-field-group {
+            margin-bottom: 16px;
+        }
+
+        .email-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #CBD5E1;
+            margin-bottom: 7px;
+        }
+
+        .email-input {
+            width: 100%;
+            height: 52px;
+            border-radius: var(--radius-md);
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            background: rgba(15, 18, 33, 0.78);
+            color: var(--text-primary);
+            font-size: 16px;
+            padding: 0 16px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .email-input::placeholder {
+            color: #64748B;
+        }
+
+        .email-input:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+        }
+
+        .email-hint {
+            margin-top: 6px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .buy-btn {
+            width: 100%;
+            height: 58px;
+            border: none;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            color: #0F1221;
+            font-size: 17px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 6px 22px rgba(245, 158, 11, 0.38);
+            transition: transform 0.12s ease, opacity 0.2s ease;
+        }
+
+        .buy-btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .buy-btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .status-msg {
+            margin-top: 12px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            display: none;
+        }
+
+        .status-msg.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.18);
+            border: 1px solid var(--accent-red);
+            color: #FECACA;
+        }
+
+        .status-msg.info {
+            display: block;
+            background: rgba(99, 102, 241, 0.18);
+            border: 1px solid var(--accent-indigo);
+            color: #E0E7FF;
+        }
+
+        .delivery-note {
+            margin-top: 14px;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        .steps-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            margin-bottom: 18px;
+        }
+
+        .steps-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: #38BDF8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .step-row {
+            font-size: 13.5px;
+            color: #CBD5E1;
+            margin-bottom: 8px;
+        }
+
+        details.legal-block {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            margin-bottom: 10px;
+        }
+
+        details.legal-block summary {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #CBD5E1;
+            cursor: pointer;
+        }
+
+        .legal-content {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12.5px;
+            color: var(--text-secondary);
+        }
+
+        .legal-content p {
+            margin-bottom: 8px;
+        }
+
+        .seller-footer {
+            margin-top: 22px;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            background: rgba(24, 29, 51, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .seller-footer strong {
+            color: #E2E8F0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="hero-header">
+            <span class="brand-pill">👑 TV QUIZ • ОФИЦИАЛЬНАЯ ВИТРИНА</span>
+            <h1>PRO-ключ отключения рекламы навсегда</h1>
+            <p class="hero-sub">Цифровой 12-значный лицензионный код для Android TV</p>
+        </header>
+
+        <section class="product-card">
+            <div class="price-banner">
+                <div>
+                    <div class="price-value">199 ₽</div>
+                    <div style="font-size: 12px; color: #94A3B8;">Разовый платеж • Навсегда</div>
+                </div>
+                <div class="price-tag">✓ СБП или карта РФ</div>
+            </div>
+
+            <ul class="features-list">
+                <li>
+                    <span class="check-icon">✔</span>
+                    <span><strong>Полное отключение рекламы и пауз:</strong> убирает межстраничные ролики и 12-секундные паузы каждые 7 вопросов навсегда.</span>
+                </li>
+                <li>
+                    <span class="check-icon">✔</span>
+                    <span><strong>Моментальная выдача ключа:</strong> 12-значный код (формата <code>XXXX-XXXX-XXXX</code>) появится на экране сразу после оплаты.</span>
+                </li>
+                <li>
+                    <span class="check-icon">✔</span>
+                    <span><strong>Привязка до 2 телевизоров:</strong> один ключ можно одновременно активировать на 2 ТВ (например, дома и на даче) с возможностью переноса.</span>
+                </li>
+                <li>
+                    <span class="check-icon">✔</span>
+                    <span><strong>100% автономная работа:</strong> после активации ключа интернет на телевизоре больше не требуется.</span>
+                </li>
+            </ul>
+
+            <div class="email-field-group">
+                <label for="input-buyer-email" class="email-label">Куда отправить 12-значный ключ и чек:</label>
+                <input
+                    type="email"
+                    id="input-buyer-email"
+                    class="email-input"
+                    required
+                    autocomplete="email"
+                    inputmode="email"
+                    placeholder="Введите ваш email для получения ключа">
+                <div class="email-hint">Ключ отобразится на экране сразу после оплаты и дополнительно придет на указанную почту.</div>
+            </div>
+
+            <button id="btn-buy-key" class="buy-btn" type="button">
+                Купить ключ за 199 ₽ (СБП / Карта)
+            </button>
+
+            <div id="status-box" class="status-msg"></div>
+
+            <p class="delivery-note">
+                Нажимая кнопку оплаты, вы соглашаетесь с условиями Публичной оферты и Политики конфиденциальности.
+            </p>
+        </section>
+
+        <section class="steps-card">
+            <div class="steps-title">Как происходит получение и активация</div>
+            <div class="step-row"><strong>1. Оплата:</strong> нажмите кнопку выше и оплатите 199 ₽ через СБП или банковской картой на защищенной странице Робокассы.</div>
+            <div class="step-row"><strong>2. Получение кода:</strong> сразу после оплаты вы будете автоматически перенаправлены на страницу с вашим 12-значным ключом.</div>
+            <div class="step-row"><strong>3. Ввод на ТВ:</strong> введите ключ на телевизоре в разделе «PRO-версия» пультом ТВ или отправьте со смартфона через веб-пульт игры.</div>
+        </section>
+
+        <!-- Обязательные разделы для прохождения модерации в Робокассе -->
+        <details class="legal-block">
+            <summary>Публичная оферта (Договор купли-продажи цифрового ключа)</summary>
+            <div class="legal-content">
+                <p><strong>1. Предмет договора:</strong> Продавец предоставляет Покупателю неисключительное право (цифровой 12-значный лицензионный ключ активации) на использование дополнительного функционала «PRO-версия (Отключение рекламы навсегда)» в приложении «TV QUIZ» для Android TV.</p>
+                <p><strong>2. Стоимость и порядок оплаты:</strong> Стоимость цифрового ключа составляет 199 (Сто девяносто девять) рублей 00 копеек без НДС (налог на профессиональный доход). Оплата производится в безналичном порядке через платежный сервис Robokassa (СБП, банковские карты).</p>
+                <p><strong>3. Порядок передачи товара:</strong> Цифровой ключ предоставляется автоматически и мгновенно на веб-странице успешной оплаты (SuccessURL) сразу после подтверждения транзакции платежной системой. Доставка физического носителя не требуется.</p>
+                <p><strong>4. Условия использования и возврата:</strong> Один лицензионный ключ может быть активирован одновременно не более чем на 2 (двух) устройствах Android TV с правом отвязки и переноса на новое устройство. В случае технических сбоев при выдаче или активации ключа Покупатель вправе обратиться в службу поддержки по контактам, указанным в реквизитах, для повторной выдачи ключа или возврата денежных средств в соответствии с Законом РФ «О защите прав потребителей».</p>
+            </div>
+        </details>
+
+        <details class="legal-block">
+            <summary>Политика конфиденциальности и обработки данных</summary>
+            <div class="legal-content">
+                <p><strong>1. Общие положения:</strong> Настоящая Политика определяет порядок обработки данных пользователей при покупке и активации цифрового лицензионного ключа TV QUIZ PRO.</p>
+                <p><strong>2. Состав данных:</strong> Витрина не собирает и не хранит данные банковских карт Покупателя — ввод платежных реквизитов осуществляется исключительно на защищенной стороне платежного агрегатора АО «Робокасса». При активации ключа на устройстве Android TV сервер лицензий обрабатывает только номер ключа и технический обезличенный идентификатор устройства (Device ID) для контроля лимита в 2 телевизора.</p>
+                <p><strong>3. Защита данных:</strong> Все запросы между браузером, платежным шлюзом и сервером активации передаются по защищенному протоколу HTTPS.</p>
+            </div>
+        </details>
+
+        <footer class="seller-footer">
+            <div><strong>Реквизиты продавца и контакты поддержки:</strong></div>
+            <div>Статус: Самозанятый (плательщик налога на профессиональный доход / НПД)</div>
+            <div>ФИО: <strong>[УКАЖИТЕ ВАШЕ ФИО САМОЗАНЯТОГО]</strong></div>
+            <div>ИНН: <strong>[УКАЖИТЕ ВАШ ИНН, например 000000000000]</strong></div>
+            <div>E-mail поддержки: <strong>[УКАЖИТЕ ВАШ EMAIL, например support@example.com]</strong></div>
+            <div>Telegram / Контакт: <strong>[УКАЖИТЕ ВАШ КОНТАКТ]</strong></div>
+        </footer>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // ЗАМЕНИТЕ НА URL ВАШЕГО РАЗВЕРНУТОГО GOOGLE APPS SCRIPT (Web App)
+            const LICENSE_API_URL = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec';
+
+            const buyBtn = document.getElementById('btn-buy-key');
+            const emailInput = document.getElementById('input-buyer-email');
+            const statusBox = document.getElementById('status-box');
+            const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+            function showStatus(type, text) {
+                statusBox.className = 'status-msg ' + type;
+                statusBox.textContent = text;
+            }
+
+            function isValidEmail(email) {
+                return EMAIL_REGEX.test(email) && email.length <= 160;
+            }
+
+            buyBtn.addEventListener('click', async function () {
+                const email = String(emailInput ? emailInput.value : '').trim();
+                if (!email || !isValidEmail(email)) {
+                    showStatus('error', 'Пожалуйста, введите корректный адрес электронной почты для получения ключа.');
+                    if (emailInput) {
+                        emailInput.focus();
+                    }
+                    return;
+                }
+
+                buyBtn.disabled = true;
+                buyBtn.textContent = 'Формируем счет в Робокассе...';
+                showStatus('info', 'Пожалуйста, подождите 2–3 секунды...');
+
+                try {
+                    const reqUrl = LICENSE_API_URL
+                        + '?action=create_payment'
+                        + '&email=' + encodeURIComponent(email)
+                        + '&t=' + Date.now();
+                    const response = await fetch(reqUrl, {
+                        method: 'GET',
+                        headers: { 'Accept': 'application/json' }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Сервер лицензий вернул HTTP ' + response.status);
+                    }
+
+                    const data = await response.json();
+                    if (!data || !data.success || !data.payment_url) {
+                        throw new Error((data && data.message) ? data.message : 'Не удалось сформировать ссылку на оплату.');
+                    }
+
+                    const paymentUrl = String(data.payment_url);
+                    if (!paymentUrl.startsWith('https://auth.robokassa.ru/')) {
+                        throw new Error('Получен некорректный адрес платежного шлюза.');
+                    }
+
+                    showStatus('info', 'Перенаправляем на страницу оплаты Робокассы...');
+                    window.location.href = paymentUrl;
+                } catch (err) {
+                    buyBtn.disabled = false;
+                    buyBtn.textContent = 'Купить ключ за 199 ₽ (СБП / Карта)';
+                    showStatus('error', 'Ошибка: ' + (err && err.message ? err.message : 'Не удалось связаться с сервером оплаты.'));
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
